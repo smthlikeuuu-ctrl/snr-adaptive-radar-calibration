@@ -1,0 +1,43 @@
+% Generated from the saved R005 and R006 results.
+\begin{table*}[t]
+    \centering
+    \caption{Static weighting and feature ablations in the development-stage single-reflection study. Both panels use the same 20,000 affected evaluation snapshots, with one or two affected links at nominal SNRs of $-5$, 0, 5, 10, and 15\,dB. The metric is the mean wrapped absolute phase error over six receiver pairs per snapshot. For learned variants, errors are averaged across three training seeds within each snapshot before computing the mean and 90th percentile (P90) in degrees. Lower is better. Sharpening uses exponent 32.}
+    \label{tab:static-ablation}
+    \small
+    \begin{minipage}[t]{0.37\textwidth}
+        \centering
+        \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+            \toprule
+            \multicolumn{3}{@{}l}{\textbf{(a) Static weighting}} \\
+            \midrule
+            Weighting & Mean & P90 \\
+            \midrule
+Equal & 15.29 & 26.94 \\
+SNR & 14.94 & 26.80 \\
+Handcrafted & 8.38 & 19.20 \\
+CEMP & 12.09 & 27.54 \\
+MLP & 12.52 & 22.25 \\
+Sharpened MLP & 8.72 & 19.09 \\
+            \bottomrule
+        \end{tabular*}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.59\textwidth}
+        \centering
+        \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+            \toprule
+            \multicolumn{5}{@{}l}{\textbf{(b) MLP feature ablation}} \\
+            \midrule
+            & \multicolumn{2}{c}{Original} & \multicolumn{2}{c@{}}{Sharpened} \\
+            \cmidrule(lr){2-3}\cmidrule(l){4-5}
+            MLP input & Mean & P90 & Mean & P90 \\
+            \midrule
+All features & 12.52 & 22.25 & 8.72 & 19.09 \\
+SNR only & 15.04 & 26.46 & 15.32 & 27.67 \\
+Without freq. dispersion & 14.17 & 25.17 & 12.40 & 26.37 \\
+Without triangle closure & 12.98 & 22.56 & 8.57 & 18.60 \\
+SNR + freq. dispersion & 12.99 & 22.59 & 8.50 & 18.59 \\
+            \bottomrule
+        \end{tabular*}
+    \end{minipage}
+\end{table*}

@@ -1,0 +1,34 @@
+\clearpage
+\appendix
+\section{Simulation and Reproducibility}
+\label{app:reproducibility}
+
+\subsection{Snapshot generation}
+\label{app:simulation}
+
+Each snapshot contains six links, five normalized frequencies \(\{-1,-0.5,0,0.5,1\}\), and eight repeats per link and frequency. Receiver phases and reflection phases are drawn independently and uniformly from \([-\pi,\pi)\). Each affected link is selected uniformly without replacement from the six available links. Reflected paths have independent normalized delays uniform on \([0.2,0.6]\). A single reflected path has amplitude uniform on \([0.5,1.5]\). With two reflected paths on a link, both amplitudes are drawn independently from \([0.35,1.0]\). The direct path has unit amplitude.
+
+For nominal calibration SNR \(S\) in decibels, we draw \(\delta_{ij}\) independently and uniformly from \([-3,3]\) dB on each link and set \(\sigma_{ij}^2=10^{-(S+\delta_{ij})/10}\). The real and imaginary parts of the additive noise are independent zero-mean Gaussians, each with variance \(\sigma_{ij}^2/2\). Conditional on the link noise power, draws are independent across frequencies and repeats. The direct-path control uses the same noise model and zero reflected paths.
+
+\subsection{Random streams and checkpoints}
+\label{app:streams}
+
+Simulation streams use NumPy's SeedSequence and \mbox{default\_rng}. Root seed 101 and spawn key \((1,)\) supply 20,000 training snapshots. Root seed 102 supplies validation streams \((0,)\) through \((6,)\) with sizes \(900,300,300,600,600,600,700\). Each stream splits snapshots as evenly as possible among zero, one, and two affected links, assigning any remainder to smaller link counts first. Within each group, the nominal SNR is uniform on \([-5,15]\) dB and affected links carry one reflected path.
+
+The edge MLP trains on CPU with Adam, learning rate \(10^{-3}\), and batches of 128 snapshots. For each seed \(11,22,33\), separate PyTorch generators control initialization and shuffling. We minimize mean error on affected validation snapshots over checkpoints at epochs 0 through 30, including the untrained model at epoch 0. Ties go to the earliest epoch. The selected epochs are \(18,12,16\), respectively.
+
+Gate validation and the independent multipath test use roots 106 and 107 and draw 500 and 2,000 snapshots per condition, respectively. Each spawns 28 streams in lexicographic order of nominal SNR \(\{-10,-7.5,-5,0,5,10,15\}\) dB, reflected paths per affected link \(\{1,2\}\), and affected-link count \(\{1,2\}\). The direct-path control branches from root 107 at key \((28,)\) and spawns seven children in ascending SNR order, with 1,000 snapshots each. The earlier static-weight test uses root 103 and one child per condition in lexicographic order of SNR \(\{-5,0,5,10,15\}\) dB and affected-link count \(\{0,1,2\}\). It draws 2,000 snapshots per condition.
+
+\subsection{Baseline and gate settings}
+\label{app:gate-settings}
+
+We search the joint grid of \(6^3\) handcrafted penalty triples by varying each penalty over \(\{0,2,4,8,16,32\}\) and minimizing mean error on affected validation snapshots. The selected penalties for frequency dispersion, repeat dispersion, and triangle discrepancy are \((16,0,0)\). The CEMP-derived control initializes each corruption estimate with the mean of the two normalized triangle closure errors and runs 21 CEMP-B updates~\citep{lerman2022robust}, with inverse temperatures \(1.2^k\) for \(k=0,\ldots,20\). It maps the resulting corruption scores \(r_{ij}\) to spectral weights proportional to \(\exp(-\beta r_{ij})\) before max normalization and flooring at \(0.02\). We choose \(\beta=16\) from \(\{2,4,8,16,32,64\}\) on the same affected validation snapshots. The sharpened MLP control raises max-normalized learned weights to exponent 32 and applies the same floor.
+
+Both adaptive searches use centers \(\{-8,-5,-2,1,4\}\) dB and widths \(\{0.5,1,2\}\) dB. The learned search has 16 candidates, including a fixed handcrafted fallback. The rule-only search applies each gate to six low-SNR branches and includes the same fallback, for 91 candidates. The six branches use equal weights, bounded SNR weights, CEMP-derived weights, or handcrafted weights with frequency-dispersion penalties of 2, 4, or 8 and both other penalties set to zero. The five constant-mixture candidates use learned fractions \(\{0,0.25,0.5,0.75,1\}\). The fixed handcrafted weights form the complementary branch in every mixture.
+
+We retain candidates whose mean error is at most \(\phasedeg{0.25}\) above fixed handcrafted weighting on the moderate-to-high validation group (Sec.~\ref{sec:experimental-protocol}). We minimize low-SNR error, break ties by moderate-to-high SNR error, and resolve any remaining ties by grid order. Both adaptive grids start with the fallback and then iterate through branches in the stated order, centers in ascending order, and widths in ascending order, with width varying fastest. Constant fractions are tested in ascending order. The frozen learned gate uses \((t,s)=(-5,2)\) dB. The frozen rule-only gate uses \((-8,2)\) dB and equal low-SNR weights. The selected constant learned fraction is zero.
+
+\subsection{Per-seed errors and uncertainty}
+\label{app:seed-errors}
+
+We retain errors for each checkpoint and average the three errors within each snapshot for pooled results. Each of 5,000 paired bootstrap replicates resamples the original snapshot count with replacement within each condition and shares the indices across reference contrasts. We spawn one child per condition in simulation order from root 313 for the independent multipath test and 314 for the direct-path control. We weight conditions equally and take the 2.5th and 97.5th percentiles of the resulting contrasts.

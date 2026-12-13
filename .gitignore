@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+/runs/
+/figures/*.pdf
+/figures/*.png
+/figures/TABLE_*.tex
+/paper/cvpr.sty
+/paper/ieeenat_fullname.bst
+/paper/main.pdf
+/paper/main.aux
+/paper/main.bbl
+/paper/main.blg
+/paper/main.brf
+/paper/main.log
+/paper/main.out

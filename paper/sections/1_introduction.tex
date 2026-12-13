@@ -1,0 +1,16 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Relative receiver phase determines how signals combine in a distributed coherent radar. A residual phase offset can degrade coherent processing even after timing and frequency alignment~\citep{durr2020phase,li2021sync}. Calibration links provide observations of phase differences between receivers, but noise and reflected paths can distort those observations~\citep{xin2025multipath}. We study a fully connected four-receiver system in simulation, where the goal is to recover relative receiver phases from six noisy pairwise measurements.
+
+Spectral angular synchronization estimates node phases from noisy pairwise offsets using the leading eigenvector of a Hermitian matrix~\citep{singer2011angular}. Link weights control how much each measurement contributes to that matrix. Learning offers another way to use imperfect pairwise measurements, as shown by work on directed graph neural networks for angular synchronization~\citep{he2024robust}. In our simulation, a fixed learned weighting rule has different strengths across calibration signal-to-noise ratio (SNR) regimes. On the independent multipath test, a fixed multilayer perceptron (MLP) reduces low-SNR mean error from \phasedeg{28.57} for handcrafted weighting to \phasedeg{25.82}. In the moderate-to-high SNR group, its error rises to \phasedeg{10.46} compared with \phasedeg{5.43} for handcrafted weighting. This motivates using the estimated quality of the calibration snapshot to decide how much to rely on the learned weights.
+
+Figure~\ref{fig:adaptive-calibration} shows the proposed calibrator. A shared MLP and a handcrafted rule weight the same link measurements. A logistic gate uses the median estimated link SNR to give the learned weights more influence at low SNR. As the estimate rises, the blend moves toward handcrafted weights. The blended weights and observed link phases feed one spectral solver.
+
+On a shared validation set, we tune the hybrid and rule-only adaptive policies separately using the same observed-SNR input, gate form, parameter grid, and selection criterion. We freeze both policies and compare the hybrid with the rule-only policy and fixed handcrafted weighting. Table~\ref{tab:independent-calibration} reports paired comparisons on held-out simulated snapshots with one or two affected links and one or two reflected paths per affected link.
+
+\begin{itemize}
+    \item We formulate an observation-based SNR gate that combines learned and handcrafted link weights within a shared spectral phase estimator.
+    \item We evaluate the complete hybrid against fixed handcrafted weighting and a separately tuned rule-only adaptive policy on independent simulation data.
+    \item We show that the hybrid reduces mean phase error at low SNR by \phasedeg{3.16} relative to fixed handcrafted weighting and \phasedeg{2.02} relative to rule-only adaptation. In the pooled moderate-to-high SNR group, it meets a prespecified \phasedeg{0.25} noninferiority margin against both references.
+\end{itemize}

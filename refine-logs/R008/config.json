@@ -1,0 +1,34 @@
+{
+  "device": "cpu",
+  "r005_validation_sha256": "eb7b9051f748342757c4317e397c7ec0f2b7e17ebe405190427a214e6b668824",
+  "r006_validation_sha256": "10e0793f306ef65796e2a52bdd65e016c899d5e6ca1bbbf158757d0f93f87c3d",
+  "model_seeds": [
+    11,
+    22,
+    33
+  ],
+  "sharpening_exponent": 32,
+  "exploratory_method": "mlp_snr_frequency_sharpened",
+  "simulation_seed": 104,
+  "snr_levels_db": [
+    -5,
+    0,
+    5,
+    10,
+    15
+  ],
+  "paired_trials_per_snr": 2000,
+  "multipath_edges": 2,
+  "single_reflection_amplitude_range": [
+    0.5,
+    1.5
+  ],
+  "double_reflection_amplitude_range_per_path": [
+    0.35,
+    1.0
+  ],
+  "pairing": "shared node phases, affected edges, and additive noise",
+  "intervals": "paired snapshot bootstrap stratified by calibration SNR",
+  "bootstrap_seed": 311,
+  "bootstrap_repeats": 5000
+}

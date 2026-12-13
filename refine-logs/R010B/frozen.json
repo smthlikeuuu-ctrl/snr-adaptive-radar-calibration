@@ -1,0 +1,32 @@
+{
+  "status": "frozen_on_validation_only",
+  "validation_sha256": "94cda2e9b0fdc5f008b856b14cac865b96658ed468d75470c0dee6f2a45f8e40",
+  "reference_config_sha256": "eb7b9051f748342757c4317e397c7ec0f2b7e17ebe405190427a214e6b668824",
+  "selected": {
+    "learned_adaptive": {
+      "low_branch": "learned",
+      "fraction": null,
+      "center_db": -5,
+      "width_db": 2
+    },
+    "rule_adaptive": {
+      "low_branch": "equal",
+      "fraction": null,
+      "center_db": -8,
+      "width_db": 2
+    },
+    "constant_mixture": {
+      "low_branch": "learned",
+      "fraction": 0,
+      "center_db": null,
+      "width_db": null
+    }
+  },
+  "model_seeds": [
+    11,
+    22,
+    33
+  ],
+  "margin_deg": 0.25,
+  "validation_point_estimates_meet_both_margins": true
+}

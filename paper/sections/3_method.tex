@@ -1,0 +1,77 @@
+\section{SNR-Adaptive Hybrid Spectral Calibration}
+\label{sec:method}
+
+The estimator converts each calibration link into a phase observation and two candidate weights. An observed-SNR gate blends the weights before a shared spectral solver estimates the receiver phases, as shown in Fig.~\ref{fig:adaptive-calibration}.
+
+\subsection{Calibration observations}
+\label{sec:calibration-observations}
+
+We model four receivers with fixed phases \(\theta_i\) within a snapshot. Timing and frequencies are aligned, and known propagation phases have been compensated. The six undirected links are oriented by \(i<j\), so the true offset on a link is \(\Delta_{ij}=\theta_i-\theta_j\). Each link has \(R=8\) repeated complex samples at five normalized frequencies \(f_\ell=\ell/2\), where \(\ell\in\{-2,-1,0,1,2\}\). The complex observation on repeat \(r\) is
+\begin{align}
+    c_{ij}(f_\ell)
+    &=1+\sum_{p=1}^{P_{ij}}
+    a_{ij,p}\exp\!\bigl(\imagunit(\psi_{ij,p}-2\pi f_\ell\tau_{ij,p})\bigr),
+    \label{eq:calibration-channel}\\
+    z_{ij,\ell,r}
+    &=e^{\imagunit\Delta_{ij}}c_{ij}(f_\ell)+n_{ij,\ell,r}.
+    \label{eq:calibration-observation}
+\end{align}
+The direct path has unit amplitude. Each reflected path has amplitude \(a_{ij,p}\), phase \(\psi_{ij,p}\), and normalized delay \(\tau_{ij,p}\), held fixed within the snapshot. The count \(P_{ij}\) is zero on links without multipath and one or two on affected links. Conditional on the link noise power \(\sigma_{ij}^2\), the noise samples are independent circular complex Gaussians with \(\mathbb E|n_{ij,\ell,r}|^2=\sigma_{ij}^2\).
+
+\subsection{Link features and branch weights}
+\label{sec:link-weights}
+
+Let \(\bar z_{ij,\ell}\) be the mean of the \(R\) repeats. Both branches use the center-frequency phase observation \(\widetilde\phi_{ij}=\arg\bar z_{ij,0}\). We take the reverse observation to be \(\widetilde\phi_{ji}=-\widetilde\phi_{ij}\). The repeated center-frequency samples also yield the noise variance estimate \(v_{ij}\) and the linear link SNR estimate \(\widehat\gamma_{ij}\).
+\begin{align}
+    v_{ij}
+    &=\frac{1}{R-1}\sum_{r=1}^{R}
+       \left|z_{ij,0,r}-\bar z_{ij,0}\right|^2,\\
+    \widehat\gamma_{ij}
+    &=\frac{\bigl[|\bar z_{ij,0}|^2-v_{ij}/R\bigr]_+}{v_{ij}} .
+    \label{eq:estimated-link-snr}
+\end{align}
+Here \([x]_+=\max(0,x)\). The implementation assigns infinite SNR when \(v_{ij}=0\). This estimate includes reflected energy present in the center-frequency observations.
+
+The link feature vector contains the bounded SNR score \(b_{ij}=\widehat\gamma_{ij}/(1+\widehat\gamma_{ij})\), two circular dispersions, and a triangle discrepancy. The bounded score is one at infinite SNR. Define \(D(\alpha_1,\ldots,\alpha_K)=1-\left|K^{-1}\sum_{k=1}^K e^{\imagunit\alpha_k}\right|\). We apply \(D\) to the five phases \(\arg\bar z_{ij,\ell}\) to obtain the frequency dispersion \(d^{\mathrm{freq}}_{ij}\), and to the eight phases \(\arg z_{ij,0,r}\) to obtain the repeat dispersion \(d^{\mathrm{rep}}_{ij}\). Let \(\operatorname{wrap}(\alpha)=\arg e^{\imagunit\alpha}\). The final feature is
+\begin{equation}
+    d^{\mathrm{tri}}_{ij}
+    =\frac{1}{2\pi}\sum_{k\notin\{i,j\}}
+    \big|\operatorname{wrap}(\widetilde\phi_{ij}
+    +\widetilde\phi_{jk}-\widetilde\phi_{ik})\big|.
+    \label{eq:triangle-discrepancy}
+\end{equation}
+This is the average of the two triangle closure errors containing link \(ij\), scaled by \(\pi\).
+
+\paragraph{Handcrafted weights.}
+The frozen handcrafted branch assigns raw score \(a^{\mathrm H}_{ij}=b_{ij}\exp(-16d^{\mathrm{freq}}_{ij})\). The earlier validation search selected a coefficient of 16 for frequency dispersion and zero coefficients for repeat dispersion and triangle discrepancy.
+
+\paragraph{Learned weights.}
+A shared \(4\text{--}16\text{--}16\text{--}1\) MLP consumes the four features per link. It uses rectified linear units in the hidden layers and a sigmoid output. Feature means and population standard deviations come from training data, with a floor of \(10^{-6}\) on each standard deviation. The network fits the simulated reliability target
+\begin{equation}
+    y_{ij}=\frac{1+\cos(\widetilde\phi_{ij}-\Delta_{ij})}{2}
+    \label{eq:edge-reliability-target}
+\end{equation}
+by minimizing mean squared error. We train with Adam at a learning rate of \(10^{-3}\), with batches of 128 snapshots and a budget of 30 epochs. We choose the checkpoint with the lowest mean phase error on multipath snapshots in the earlier validation set. At inference, the sigmoid output is clipped to \([0.02,1]\) to form \(a^{\mathrm L}_{ij}\).
+
+\paragraph{Branch normalization.}
+For each branch, let \(a_{\max}\) be its largest score among the six links in a snapshot. We set the normalized weight to \(\max(0.02,a_{ij}/a_{\max})\), with all weights set to one when \(a_{\max}=0\). Let \(\bar w^{\mathrm H}_{ij}\) and \(\bar w^{\mathrm L}_{ij}\) denote the resulting handcrafted and learned weights. This gives the branches a common weight scale before mixing.
+
+\subsection{SNR-dependent fusion and phase recovery}
+\label{sec:snr-fusion}
+
+We summarize the snapshot by taking the median of the six linear SNR estimates and then converting to decibels.
+\begin{equation}
+    q=10\log_{10}\!\left(\max\left\{10^{-6},
+       \operatorname*{median}_{i<j}\widehat\gamma_{ij}\right\}\right).
+    \label{eq:observed-snr}
+\end{equation}
+The numerical implementation caps the linear median at the largest finite floating-point value. The nominal simulation SNR labels the test conditions, and the gate uses the measured quantity \(q\). The blending rule is
+\begin{align}
+    g(q;t,s)&=\frac{1}{1+\exp((q-t)/s)}, \qquad s>0,\\
+    w_{ij}&=(1-g(q;t,s))\bar w^{\mathrm H}_{ij}
+            +g(q;t,s)\bar w^{\mathrm L}_{ij}.
+    \label{eq:gate-blend}
+\end{align}
+The learned branch receives more weight as \(q\) decreases. We choose \(t=-5\) dB and \(s=2\) dB on the gate-validation set with both branches frozen. The selected rule-only adaptive comparator uses the same form with unit low-SNR weights, \(t=-8\) dB, and \(s=2\) dB. The primary test freezes both gates.
+
+Following spectral angular synchronization~\citep{singer2011angular}, the solver forms a \(4\times4\) Hermitian matrix \(H\) with zero diagonal. For \(i<j\), it sets \(H_{ij}=w_{ij}e^{\imagunit\widetilde\phi_{ij}}\) and \(H_{ji}=\overline{H_{ij}}\). Let \(\mathbf v\) be a unit eigenvector for the largest eigenvalue. The phase estimate is \(\widehat\theta_i=\arg v_i\). Multiplying \(\mathbf v\) by a common unit phasor shifts all estimated phases equally, so the recovered link offset is \(\operatorname{wrap}(\widehat\theta_i-\widehat\theta_j)\). Every comparator uses this solver with its own link weights.

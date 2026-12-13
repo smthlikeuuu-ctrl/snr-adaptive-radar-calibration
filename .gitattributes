@@ -1,0 +1,5 @@
+# Locked experiment JSON files are verified by byte-level digests.
+refine-logs/*/*.json -text
+*.npz binary
+*.pt binary
+*.pdf binary

@@ -1,0 +1,1633 @@
+{
+  "status": "completed",
+  "config_sha256": "5533ac09d33301db56d812b1127b16aaaf2c957a5c20f2b3acfac2953fc8d8f3",
+  "aggregate": {
+    "equal": {
+      "single_reflection": {
+        "mean_deg": 17.577553889903196,
+        "p90_deg": 30.160447879153807
+      },
+      "double_reflection": {
+        "mean_deg": 16.39201783348691,
+        "p90_deg": 28.64282428989116
+      },
+      "double_minus_single": {
+        "mean_delta_deg": -1.1855360564162836,
+        "ci95_deg": [
+          -1.3672912744993853,
+          -1.003689327882613
+        ]
+      },
+      "double_minus_handcrafted": {
+        "mean_delta_deg": 7.435602634986933,
+        "ci95_deg": [
+          7.244843854736647,
+          7.6261142205720605
+        ]
+      }
+    },
+    "snr": {
+      "single_reflection": {
+        "mean_deg": 17.15321640863089,
+        "p90_deg": 29.303887446126804
+      },
+      "double_reflection": {
+        "mean_deg": 16.2185506471221,
+        "p90_deg": 28.97249247138845
+      },
+      "double_minus_single": {
+        "mean_delta_deg": -0.9346657615087883,
+        "ci95_deg": [
+          -1.1170240075056228,
+          -0.7528407357052246
+        ]
+      },
+      "double_minus_handcrafted": {
+        "mean_delta_deg": 7.262135448622117,
+        "ci95_deg": [
+          7.073054826894604,
+          7.449798975652543
+        ]
+      }
+    },
+    "handcrafted": {
+      "single_reflection": {
+        "mean_deg": 9.10932977438997,
+        "p90_deg": 20.742690003303075
+      },
+      "double_reflection": {
+        "mean_deg": 8.95641519849998,
+        "p90_deg": 20.203424428600293
+      },
+      "double_minus_single": {
+        "mean_delta_deg": -0.1529145758899889,
+        "ci95_deg": [
+          -0.24187668137946766,
+          -0.06462804250987621
+        ]
+      },
+      "double_minus_handcrafted": {
+        "mean_delta_deg": 0.0,
+        "ci95_deg": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "cemp": {
+      "single_reflection": {
+        "mean_deg": 15.05007922422752,
+        "p90_deg": 31.52774417648114
+      },
+      "double_reflection": {
+        "mean_deg": 13.59794100267803,
+        "p90_deg": 29.382827474292824
+      },
+      "double_minus_single": {
+        "mean_delta_deg": -1.452138221549491,
+        "ci95_deg": [
+          -1.661097132566071,
+          -1.2440141730603498
+        ]
+      },
+      "double_minus_handcrafted": {
+        "mean_delta_deg": 4.641525804178049,
+        "ci95_deg": [
+          4.446504416580163,
+          4.829614821350275
+        ]
+      }
+    },
+    "mlp": {
+      "single_reflection": {
+        "mean_deg": 14.265612419112836,
+        "p90_deg": 24.446849474553996
+      },
+      "double_reflection": {
+        "mean_deg": 13.3689708694308,
+        "p90_deg": 23.296345235128207
+      },
+      "double_minus_single": {
+        "mean_delta_deg": -0.8966415496820355,
+        "ci95_deg": [
+          -1.034074861958087,
+          -0.7629568418336846
+        ]
+      },
+      "double_minus_handcrafted": {
+        "mean_delta_deg": 4.41255567093082,
+        "ci95_deg": [
+          4.270160355946527,
+          4.551158136415565
+        ]
+      },
+      "per_training_seed": {
+        "11": {
+          "single_reflection": {
+            "mean_deg": 14.207436692832841,
+            "p90_deg": 24.381195721367448
+          },
+          "double_reflection": {
+            "mean_deg": 13.318456460229593,
+            "p90_deg": 23.242344012677833
+          }
+        },
+        "22": {
+          "single_reflection": {
+            "mean_deg": 14.318385311516025,
+            "p90_deg": 24.57327262871672
+          },
+          "double_reflection": {
+            "mean_deg": 13.417992886582997,
+            "p90_deg": 23.393924063626866
+          }
+        },
+        "33": {
+          "single_reflection": {
+            "mean_deg": 14.271015252989644,
+            "p90_deg": 24.484788226065056
+          },
+          "double_reflection": {
+            "mean_deg": 13.370463261479815,
+            "p90_deg": 23.330214133930554
+          }
+        }
+      }
+    },
+    "mlp_sharpened": {
+      "single_reflection": {
+        "mean_deg": 9.635551522443077,
+        "p90_deg": 20.84716396019003
+      },
+      "double_reflection": {
+        "mean_deg": 9.367537898590273,
+        "p90_deg": 19.825427275395104
+      },
+      "double_minus_single": {
+        "mean_delta_deg": -0.2680136238528042,
+        "ci95_deg": [
+          -0.36648402121828605,
+          -0.17133222707039908
+        ]
+      },
+      "double_minus_handcrafted": {
+        "mean_delta_deg": 0.41112270009029345,
+        "ci95_deg": [
+          0.33929358859104514,
+          0.4846708410759992
+        ]
+      },
+      "per_training_seed": {
+        "11": {
+          "single_reflection": {
+            "mean_deg": 9.631050335921845,
+            "p90_deg": 20.708141019436695
+          },
+          "double_reflection": {
+            "mean_deg": 9.383796796030714,
+            "p90_deg": 19.91903944761884
+          }
+        },
+        "22": {
+          "single_reflection": {
+            "mean_deg": 9.692340602809953,
+            "p90_deg": 20.774061041529354
+          },
+          "double_reflection": {
+            "mean_deg": 9.422142617509072,
+            "p90_deg": 19.872290936556457
+          }
+        },
+        "33": {
+          "single_reflection": {
+            "mean_deg": 9.583263628597436,
+            "p90_deg": 20.930468332094126
+          },
+          "double_reflection": {
+            "mean_deg": 9.29667428223104,
+            "p90_deg": 19.981602152752536
+          }
+        }
+      }
+    },
+    "mlp_snr_frequency_sharpened": {
+      "single_reflection": {
+        "mean_deg": 9.352342005160684,
+        "p90_deg": 20.1620109396327
+      },
+      "double_reflection": {
+        "mean_deg": 9.161988367314496,
+        "p90_deg": 19.655044450970664
+      },
+      "double_minus_single": {
+        "mean_delta_deg": -0.19035363784618786,
+        "ci95_deg": [
+          -0.27335205807732216,
+          -0.10495219638168132
+        ]
+      },
+      "double_minus_handcrafted": {
+        "mean_delta_deg": 0.20557316881451543,
+        "ci95_deg": [
+          0.1338626617970769,
+          0.279030176714062
+        ]
+      },
+      "per_training_seed": {
+        "11": {
+          "single_reflection": {
+            "mean_deg": 9.343579481643383,
+            "p90_deg": 20.14598909945849
+          },
+          "double_reflection": {
+            "mean_deg": 9.165900773341159,
+            "p90_deg": 19.58480531236012
+          }
+        },
+        "22": {
+          "single_reflection": {
+            "mean_deg": 9.702250436051434,
+            "p90_deg": 20.317011982730946
+          },
+          "double_reflection": {
+            "mean_deg": 9.4651803373559,
+            "p90_deg": 19.687485169331467
+          }
+        },
+        "33": {
+          "single_reflection": {
+            "mean_deg": 9.011196097787234,
+            "p90_deg": 20.065828584258373
+          },
+          "double_reflection": {
+            "mean_deg": 8.854883991246428,
+            "p90_deg": 19.53793817735979
+          }
+        }
+      }
+    }
+  },
+  "conditions": [
+    {
+      "calibration_snr_db": -5,
+      "spawn_key": [
+        0
+      ],
+      "methods": {
+        "equal": {
+          "single_reflection": {
+            "mean_deg": 23.96849550369769,
+            "p90_deg": 39.92723176321312
+          },
+          "double_reflection": {
+            "mean_deg": 23.15494020035164,
+            "p90_deg": 39.042715709815546
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.8135553033460501,
+            "ci95_deg": [
+              -1.2418488350450991,
+              -0.3687736067729332
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 1.9856434254458,
+            "ci95_deg": [
+              1.45266625004041,
+              2.513866154407527
+            ]
+          }
+        },
+        "snr": {
+          "single_reflection": {
+            "mean_deg": 25.610111107222195,
+            "p90_deg": 44.763175588682834
+          },
+          "double_reflection": {
+            "mean_deg": 24.98128797908603,
+            "p90_deg": 44.51832038254718
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.6288231281361625,
+            "ci95_deg": [
+              -1.1601624719006531,
+              -0.11896562315151564
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 3.8119912041801918,
+            "ci95_deg": [
+              3.216993447106862,
+              4.401283928651429
+            ]
+          }
+        },
+        "handcrafted": {
+          "single_reflection": {
+            "mean_deg": 21.694905056008217,
+            "p90_deg": 36.49457271763916
+          },
+          "double_reflection": {
+            "mean_deg": 21.16929677490584,
+            "p90_deg": 34.87536656862521
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.5256082811023761,
+            "ci95_deg": [
+              -0.9096138516611408,
+              -0.15103010364645375
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 0.0,
+            "ci95_deg": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cemp": {
+          "single_reflection": {
+            "mean_deg": 26.021823742390104,
+            "p90_deg": 44.74723710456521
+          },
+          "double_reflection": {
+            "mean_deg": 25.319547943719364,
+            "p90_deg": 42.66044603869015
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.7022757986707397,
+            "ci95_deg": [
+              -1.2154359344673349,
+              -0.18758010831820826
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 4.150251168813529,
+            "ci95_deg": [
+              3.5855487987401222,
+              4.717636565281177
+            ]
+          }
+        },
+        "mlp": {
+          "single_reflection": {
+            "mean_deg": 20.503875452320827,
+            "p90_deg": 33.05273435040571
+          },
+          "double_reflection": {
+            "mean_deg": 20.08455804131016,
+            "p90_deg": 32.73216769468601
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.4193174110106653,
+            "ci95_deg": [
+              -0.754292971768757,
+              -0.08444235404164514
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": -1.0847387335956789,
+            "ci95_deg": [
+              -1.5133106204482443,
+              -0.661123265787696
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 20.352307509435057,
+                "p90_deg": 32.54814583408396
+              },
+              "double_reflection": {
+                "mean_deg": 19.96910471845611,
+                "p90_deg": 32.28458524305507
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 20.568539877080127,
+                "p90_deg": 33.103464831670486
+              },
+              "double_reflection": {
+                "mean_deg": 20.14755857142041,
+                "p90_deg": 32.77582918611001
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 20.59077897044729,
+                "p90_deg": 33.17660884589565
+              },
+              "double_reflection": {
+                "mean_deg": 20.137010834053957,
+                "p90_deg": 32.76440495809476
+              }
+            }
+          }
+        },
+        "mlp_sharpened": {
+          "single_reflection": {
+            "mean_deg": 21.674751099866604,
+            "p90_deg": 35.52322990154823
+          },
+          "double_reflection": {
+            "mean_deg": 20.91422725599916,
+            "p90_deg": 34.87208990721495
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.7605238438674451,
+            "ci95_deg": [
+              -1.151602920295331,
+              -0.37674110226450697
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": -0.25506951890667734,
+            "ci95_deg": [
+              -0.5835464113722505,
+              0.07234721461012081
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 21.40153565623836,
+                "p90_deg": 35.31915032663263
+              },
+              "double_reflection": {
+                "mean_deg": 20.75952469320465,
+                "p90_deg": 34.789025982580824
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 21.574455862729447,
+                "p90_deg": 35.7664366148156
+              },
+              "double_reflection": {
+                "mean_deg": 20.84440826171632,
+                "p90_deg": 34.653628335778365
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 22.04826178063201,
+                "p90_deg": 36.70796411998623
+              },
+              "double_reflection": {
+                "mean_deg": 21.13874881307651,
+                "p90_deg": 35.90641871839508
+              }
+            }
+          }
+        },
+        "mlp_snr_frequency_sharpened": {
+          "single_reflection": {
+            "mean_deg": 21.00976814001579,
+            "p90_deg": 35.343275851240236
+          },
+          "double_reflection": {
+            "mean_deg": 20.397222700851692,
+            "p90_deg": 34.017129580408174
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.6125454391640945,
+            "ci95_deg": [
+              -0.9501924550313877,
+              -0.2832524308102722
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": -0.7720740740541432,
+            "ci95_deg": [
+              -1.1077113988755596,
+              -0.4273390746826869
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 20.980515798698733,
+                "p90_deg": 35.07780447278392
+              },
+              "double_reflection": {
+                "mean_deg": 20.361688666898903,
+                "p90_deg": 33.69562857414186
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 21.19706628412363,
+                "p90_deg": 36.07419922280583
+              },
+              "double_reflection": {
+                "mean_deg": 20.555310866546083,
+                "p90_deg": 34.92976097251802
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 20.85172233722501,
+                "p90_deg": 34.88532229985357
+              },
+              "double_reflection": {
+                "mean_deg": 20.274668569110094,
+                "p90_deg": 34.059100866351244
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "calibration_snr_db": 0,
+      "spawn_key": [
+        1
+      ],
+      "methods": {
+        "equal": {
+          "single_reflection": {
+            "mean_deg": 17.500986468857498,
+            "p90_deg": 28.84096447945461
+          },
+          "double_reflection": {
+            "mean_deg": 16.578924405504562,
+            "p90_deg": 28.001222381405743
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.9220620633529302,
+            "ci95_deg": [
+              -1.3392068382804965,
+              -0.49945114493029713
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 5.985740640481799,
+            "ci95_deg": [
+              5.577446895052258,
+              6.425886886126205
+            ]
+          }
+        },
+        "snr": {
+          "single_reflection": {
+            "mean_deg": 17.034816223039737,
+            "p90_deg": 27.95979253675148
+          },
+          "double_reflection": {
+            "mean_deg": 16.2872303796093,
+            "p90_deg": 28.49652192577675
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.7475858434304321,
+            "ci95_deg": [
+              -1.132945650982782,
+              -0.35246598625875547
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 5.694046614586535,
+            "ci95_deg": [
+              5.281184278196685,
+              6.1317909246654905
+            ]
+          }
+        },
+        "handcrafted": {
+          "single_reflection": {
+            "mean_deg": 10.860369961834449,
+            "p90_deg": 17.862515220482063
+          },
+          "double_reflection": {
+            "mean_deg": 10.593183765022767,
+            "p90_deg": 17.44981248643951
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.26718619681168265,
+            "ci95_deg": [
+              -0.44131126026988965,
+              -0.09269033458933297
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 0.0,
+            "ci95_deg": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cemp": {
+          "single_reflection": {
+            "mean_deg": 17.335383077235008,
+            "p90_deg": 31.575273445772957
+          },
+          "double_reflection": {
+            "mean_deg": 15.804710840596432,
+            "p90_deg": 28.637437968005308
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -1.5306722366385754,
+            "ci95_deg": [
+              -2.015943097296459,
+              -1.0736300737298845
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 5.211527075573667,
+            "ci95_deg": [
+              4.771223462941556,
+              5.642023096635635
+            ]
+          }
+        },
+        "mlp": {
+          "single_reflection": {
+            "mean_deg": 14.26130846377221,
+            "p90_deg": 23.585189565707687
+          },
+          "double_reflection": {
+            "mean_deg": 13.456086247162053,
+            "p90_deg": 22.346666543002613
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.8052222166101565,
+            "ci95_deg": [
+              -1.101084620516103,
+              -0.5121923062720658
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 2.8629024821392868,
+            "ci95_deg": [
+              2.5650980936493997,
+              3.1580980833560828
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 14.219593601832539,
+                "p90_deg": 23.52262941204941
+              },
+              "double_reflection": {
+                "mean_deg": 13.409290538637897,
+                "p90_deg": 22.204900818061393
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 14.33016796423741,
+                "p90_deg": 23.601635976494443
+              },
+              "double_reflection": {
+                "mean_deg": 13.520267481656475,
+                "p90_deg": 22.379771843640203
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 14.23416382524668,
+                "p90_deg": 23.46420741062351
+              },
+              "double_reflection": {
+                "mean_deg": 13.438700721191786,
+                "p90_deg": 22.137862946266985
+              }
+            }
+          }
+        },
+        "mlp_sharpened": {
+          "single_reflection": {
+            "mean_deg": 10.970745239297443,
+            "p90_deg": 18.210658399403258
+          },
+          "double_reflection": {
+            "mean_deg": 10.669859737595095,
+            "p90_deg": 17.47131100109238
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.30088550170234835,
+            "ci95_deg": [
+              -0.4646314091393976,
+              -0.13892527306377542
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 0.07667597257232833,
+            "ci95_deg": [
+              -0.05109408777140233,
+              0.19423112248273613
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 11.041489242636732,
+                "p90_deg": 18.35212328877501
+              },
+              "double_reflection": {
+                "mean_deg": 10.721460116479506,
+                "p90_deg": 17.517039848016868
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 10.971989748479768,
+                "p90_deg": 18.275463931348032
+              },
+              "double_reflection": {
+                "mean_deg": 10.683254732987622,
+                "p90_deg": 17.63704187456007
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 10.898756726775831,
+                "p90_deg": 18.087937211803855
+              },
+              "double_reflection": {
+                "mean_deg": 10.60486436331816,
+                "p90_deg": 17.397327627829103
+              }
+            }
+          }
+        },
+        "mlp_snr_frequency_sharpened": {
+          "single_reflection": {
+            "mean_deg": 10.603476257940697,
+            "p90_deg": 17.39921480304705
+          },
+          "double_reflection": {
+            "mean_deg": 10.363061555547656,
+            "p90_deg": 16.933874510177887
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.2404147023930406,
+            "ci95_deg": [
+              -0.3830235333009226,
+              -0.09736173272305236
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": -0.23012220947511053,
+            "ci95_deg": [
+              -0.34683576100530217,
+              -0.12921743594367557
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 10.627532385607527,
+                "p90_deg": 17.515225398303404
+              },
+              "double_reflection": {
+                "mean_deg": 10.41037432444096,
+                "p90_deg": 17.14828509734064
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 10.648113133375936,
+                "p90_deg": 17.509232434246133
+              },
+              "double_reflection": {
+                "mean_deg": 10.39880223586706,
+                "p90_deg": 17.061869811940877
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 10.534783254838628,
+                "p90_deg": 17.32391685506867
+              },
+              "double_reflection": {
+                "mean_deg": 10.28000810633495,
+                "p90_deg": 16.87468389921513
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "calibration_snr_db": 5,
+      "spawn_key": [
+        2
+      ],
+      "methods": {
+        "equal": {
+          "single_reflection": {
+            "mean_deg": 15.631267810167909,
+            "p90_deg": 26.90343794678383
+          },
+          "double_reflection": {
+            "mean_deg": 14.491699754495796,
+            "p90_deg": 25.446937088371897
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -1.1395680556721135,
+            "ci95_deg": [
+              -1.5292786965153673,
+              -0.7476966492738819
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 8.41665085096983,
+            "ci95_deg": [
+              8.03306214802684,
+              8.800189424714638
+            ]
+          }
+        },
+        "snr": {
+          "single_reflection": {
+            "mean_deg": 14.224046470895784,
+            "p90_deg": 23.819189468991674
+          },
+          "double_reflection": {
+            "mean_deg": 13.450262838433137,
+            "p90_deg": 23.263275080477467
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.7737836324626483,
+            "ci95_deg": [
+              -1.1097158559702196,
+              -0.4442409279370926
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 7.375213934907169,
+            "ci95_deg": [
+              7.049506148017134,
+              7.7043933169013705
+            ]
+          }
+        },
+        "handcrafted": {
+          "single_reflection": {
+            "mean_deg": 6.201123552515817,
+            "p90_deg": 10.448740775839017
+          },
+          "double_reflection": {
+            "mean_deg": 6.075048903525965,
+            "p90_deg": 10.178545384780174
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.12607464898985218,
+            "ci95_deg": [
+              -0.22990910818361732,
+              -0.021576868545980833
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 0.0,
+            "ci95_deg": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cemp": {
+          "single_reflection": {
+            "mean_deg": 12.465316469823676,
+            "p90_deg": 25.643757220304696
+          },
+          "double_reflection": {
+            "mean_deg": 10.961332538344115,
+            "p90_deg": 22.24747258094074
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -1.503983931479563,
+            "ci95_deg": [
+              -1.9485278842367684,
+              -1.0687655592038023
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 4.886283634818148,
+            "ci95_deg": [
+              4.5015247219206085,
+              5.284000047439899
+            ]
+          }
+        },
+        "mlp": {
+          "single_reflection": {
+            "mean_deg": 12.381016028534054,
+            "p90_deg": 21.127485895591498
+          },
+          "double_reflection": {
+            "mean_deg": 11.431577171520196,
+            "p90_deg": 19.26152988865152
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.9494388570138581,
+            "ci95_deg": [
+              -1.2317950097723418,
+              -0.6629603181270658
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 5.356528267994231,
+            "ci95_deg": [
+              5.093887829410113,
+              5.626938440201962
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 12.338310099162282,
+                "p90_deg": 21.009666064942962
+              },
+              "double_reflection": {
+                "mean_deg": 11.380688734645087,
+                "p90_deg": 19.17649524081529
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 12.443050501441878,
+                "p90_deg": 21.156218851202947
+              },
+              "double_reflection": {
+                "mean_deg": 11.49159663180643,
+                "p90_deg": 19.530567299078978
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 12.361687484998,
+                "p90_deg": 21.124006393976295
+              },
+              "double_reflection": {
+                "mean_deg": 11.422446148109069,
+                "p90_deg": 19.37293188671082
+              }
+            }
+          }
+        },
+        "mlp_sharpened": {
+          "single_reflection": {
+            "mean_deg": 6.705337411295699,
+            "p90_deg": 11.274614670962217
+          },
+          "double_reflection": {
+            "mean_deg": 6.483368001796068,
+            "p90_deg": 10.72683681146441
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.22196940949963062,
+            "ci95_deg": [
+              -0.34896274214709355,
+              -0.09378347453286535
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 0.40831909827010227,
+            "ci95_deg": [
+              0.35515313011050065,
+              0.46230633450508
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 6.734434384775593,
+                "p90_deg": 11.212894428857766
+              },
+              "double_reflection": {
+                "mean_deg": 6.513973214765981,
+                "p90_deg": 10.810307436661008
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 6.777498212011143,
+                "p90_deg": 11.423349353718146
+              },
+              "double_reflection": {
+                "mean_deg": 6.551543301157332,
+                "p90_deg": 10.883029599875313
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 6.604079637100359,
+                "p90_deg": 11.191198169537733
+              },
+              "double_reflection": {
+                "mean_deg": 6.38458748946489,
+                "p90_deg": 10.69942101705257
+              }
+            }
+          }
+        },
+        "mlp_snr_frequency_sharpened": {
+          "single_reflection": {
+            "mean_deg": 6.482026737133512,
+            "p90_deg": 10.704081538790437
+          },
+          "double_reflection": {
+            "mean_deg": 6.37391753866034,
+            "p90_deg": 10.640565976801351
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.10810919847317318,
+            "ci95_deg": [
+              -0.22884323569877585,
+              0.011206743172061398
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 0.298868635134374,
+            "ci95_deg": [
+              0.2613375393151823,
+              0.3371076612619802
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 6.481849356987644,
+                "p90_deg": 10.797809727563013
+              },
+              "double_reflection": {
+                "mean_deg": 6.366988275504469,
+                "p90_deg": 10.614207272308679
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 6.701891901495127,
+                "p90_deg": 11.134327886052022
+              },
+              "double_reflection": {
+                "mean_deg": 6.583226255713845,
+                "p90_deg": 11.040308031325223
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 6.262338952917765,
+                "p90_deg": 10.470528843341652
+              },
+              "double_reflection": {
+                "mean_deg": 6.171538084762702,
+                "p90_deg": 10.273168526402175
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "calibration_snr_db": 10,
+      "spawn_key": [
+        3
+      ],
+      "methods": {
+        "equal": {
+          "single_reflection": {
+            "mean_deg": 15.403781359663194,
+            "p90_deg": 25.893132533428204
+          },
+          "double_reflection": {
+            "mean_deg": 13.728982575432633,
+            "p90_deg": 24.14583265224773
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -1.674798784230558,
+            "ci95_deg": [
+              -2.0547651683583843,
+              -1.2991644229841752
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 9.69002205126056,
+            "ci95_deg": [
+              9.346565435233101,
+              10.03169897756148
+            ]
+          }
+        },
+        "snr": {
+          "single_reflection": {
+            "mean_deg": 14.144930517463846,
+            "p90_deg": 23.826219645691246
+          },
+          "double_reflection": {
+            "mean_deg": 12.880985501874147,
+            "p90_deg": 22.371028015716686
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -1.2639450155896994,
+            "ci95_deg": [
+              -1.5916347095507444,
+              -0.941791481289252
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 8.842024977702073,
+            "ci95_deg": [
+              8.53308064441284,
+              9.155701399838087
+            ]
+          }
+        },
+        "handcrafted": {
+          "single_reflection": {
+            "mean_deg": 4.032486064510609,
+            "p90_deg": 6.838940307942715
+          },
+          "double_reflection": {
+            "mean_deg": 4.038960524172074,
+            "p90_deg": 6.767684758299862
+          },
+          "double_minus_single": {
+            "mean_delta_deg": 0.006474459661464919,
+            "ci95_deg": [
+              -0.08262145283093814,
+              0.09782293045774774
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 0.0,
+            "ci95_deg": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cemp": {
+          "single_reflection": {
+            "mean_deg": 10.21697150338406,
+            "p90_deg": 23.09435482193611
+          },
+          "double_reflection": {
+            "mean_deg": 8.343906420755923,
+            "p90_deg": 17.49095020579375
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -1.8730650826281372,
+            "ci95_deg": [
+              -2.300623656648379,
+              -1.4531044404446267
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 4.304945896583847,
+            "ci95_deg": [
+              3.9812614234529096,
+              4.641221850926227
+            ]
+          }
+        },
+        "mlp": {
+          "single_reflection": {
+            "mean_deg": 12.067418386846333,
+            "p90_deg": 20.595193673077606
+          },
+          "double_reflection": {
+            "mean_deg": 10.848474674477988,
+            "p90_deg": 18.61034367565302
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -1.2189437123683464,
+            "ci95_deg": [
+              -1.5080843981791976,
+              -0.9315155113181459
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 6.809514150305912,
+            "ci95_deg": [
+              6.559482407570253,
+              7.071262567475145
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 12.022057884996427,
+                "p90_deg": 20.406741480109893
+              },
+              "double_reflection": {
+                "mean_deg": 10.817378586544812,
+                "p90_deg": 18.631482570187448
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 12.117015678642673,
+                "p90_deg": 20.629489902645936
+              },
+              "double_reflection": {
+                "mean_deg": 10.888264728271816,
+                "p90_deg": 18.723697096292
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 12.0631815968999,
+                "p90_deg": 20.668743539183566
+              },
+              "double_reflection": {
+                "mean_deg": 10.839780708617335,
+                "p90_deg": 18.560070587503343
+              }
+            }
+          }
+        },
+        "mlp_sharpened": {
+          "single_reflection": {
+            "mean_deg": 4.838373604555319,
+            "p90_deg": 8.615828100002284
+          },
+          "double_reflection": {
+            "mean_deg": 4.7848965319644865,
+            "p90_deg": 8.184338102958117
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.0534770725908317,
+            "ci95_deg": [
+              -0.17989154280736516,
+              0.07473933260311992
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 0.7459360077924129,
+            "ci95_deg": [
+              0.6907311203193063,
+              0.8014656698417922
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 4.878572160024223,
+                "p90_deg": 8.687472820573067
+              },
+              "double_reflection": {
+                "mean_deg": 4.8404356402383515,
+                "p90_deg": 8.306651958521472
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 4.973932911272996,
+                "p90_deg": 8.869128785653535
+              },
+              "double_reflection": {
+                "mean_deg": 4.904381303278016,
+                "p90_deg": 8.444363884426346
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 4.662615742368737,
+                "p90_deg": 8.222955255134808
+              },
+              "double_reflection": {
+                "mean_deg": 4.609872652377094,
+                "p90_deg": 7.850151619418988
+              }
+            }
+          }
+        },
+        "mlp_snr_frequency_sharpened": {
+          "single_reflection": {
+            "mean_deg": 4.701351526507166,
+            "p90_deg": 8.268917466642781
+          },
+          "double_reflection": {
+            "mean_deg": 4.689820500363822,
+            "p90_deg": 7.969681982460483
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.011531026143345382,
+            "ci95_deg": [
+              -0.13185249412071987,
+              0.11573772205523293
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 0.6508599761917468,
+            "ci95_deg": [
+              0.6066080724525289,
+              0.697102463282622
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 4.672388983236716,
+                "p90_deg": 8.312408241664276
+              },
+              "double_reflection": {
+                "mean_deg": 4.691639984108398,
+                "p90_deg": 8.075757115515689
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 5.207334123542145,
+                "p90_deg": 9.249600384282894
+              },
+              "double_reflection": {
+                "mean_deg": 5.138431099505067,
+                "p90_deg": 8.969333284490702
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 4.224331472742639,
+                "p90_deg": 7.215461454992355
+              },
+              "double_reflection": {
+                "mean_deg": 4.239390417477998,
+                "p90_deg": 7.13101525205009
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "calibration_snr_db": 15,
+      "spawn_key": [
+        4
+      ],
+      "methods": {
+        "equal": {
+          "single_reflection": {
+            "mean_deg": 15.383238307129695,
+            "p90_deg": 26.335390625344477
+          },
+          "double_reflection": {
+            "mean_deg": 14.00554223164993,
+            "p90_deg": 25.165183233017466
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -1.3776960754797651,
+            "ci95_deg": [
+              -1.7742136547683702,
+              -0.9637322680244228
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 11.099956206776671,
+            "ci95_deg": [
+              10.711971001097847,
+              11.486988854785187
+            ]
+          }
+        },
+        "snr": {
+          "single_reflection": {
+            "mean_deg": 14.752177724532878,
+            "p90_deg": 25.536672711813363
+          },
+          "double_reflection": {
+            "mean_deg": 13.49298653660788,
+            "p90_deg": 23.749968482301487
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -1.2591911879249997,
+            "ci95_deg": [
+              -1.6300281277721214,
+              -0.8835057108020301
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 10.587400511734616,
+            "ci95_deg": [
+              10.224834477671369,
+              10.951219223334967
+            ]
+          }
+        },
+        "handcrafted": {
+          "single_reflection": {
+            "mean_deg": 2.757764237080759,
+            "p90_deg": 4.86256322838152
+          },
+          "double_reflection": {
+            "mean_deg": 2.905586024873261,
+            "p90_deg": 5.076874985257317
+          },
+          "double_minus_single": {
+            "mean_delta_deg": 0.1478217877925015,
+            "ci95_deg": [
+              0.0630256467424311,
+              0.23334295684264095
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 0.0,
+            "ci95_deg": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cemp": {
+          "single_reflection": {
+            "mean_deg": 9.210901328304754,
+            "p90_deg": 22.314166039882366
+          },
+          "double_reflection": {
+            "mean_deg": 7.560207269974316,
+            "p90_deg": 18.203739936073433
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -1.6506940583304384,
+            "ci95_deg": [
+              -2.1089412976722492,
+              -1.195180590245658
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 4.654621245101054,
+            "ci95_deg": [
+              4.27979632974805,
+              5.033810913828323
+            ]
+          }
+        },
+        "mlp": {
+          "single_reflection": {
+            "mean_deg": 12.114443764090764,
+            "p90_deg": 20.65511368386781
+          },
+          "double_reflection": {
+            "mean_deg": 11.024158212683613,
+            "p90_deg": 18.6927550303365
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -1.0902855514071517,
+            "ci95_deg": [
+              -1.3908378491050524,
+              -0.7900701376100836
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 8.11857218781035,
+            "ci95_deg": [
+              7.847124381562157,
+              8.396641012097035
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 12.104914368737905,
+                "p90_deg": 20.693481296191514
+              },
+              "double_reflection": {
+                "mean_deg": 11.01581972286406,
+                "p90_deg": 18.698974527137555
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 12.133152536178029,
+                "p90_deg": 20.65935004590729
+              },
+              "double_reflection": {
+                "mean_deg": 11.042277019759856,
+                "p90_deg": 18.833750667338883
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 12.105264387356353,
+                "p90_deg": 20.701516954142868
+              },
+              "double_reflection": {
+                "mean_deg": 11.014377895426918,
+                "p90_deg": 18.69224568351351
+              }
+            }
+          }
+        },
+        "mlp_sharpened": {
+          "single_reflection": {
+            "mean_deg": 3.988550257200327,
+            "p90_deg": 7.649192231604624
+          },
+          "double_reflection": {
+            "mean_deg": 3.9853379655965617,
+            "p90_deg": 7.515400158386654
+          },
+          "double_minus_single": {
+            "mean_delta_deg": -0.0032122916037651806,
+            "ci95_deg": [
+              -0.1468937384780031,
+              0.14031362213001866
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 1.0797519407233012,
+            "ci95_deg": [
+              1.0211792318947874,
+              1.1432430967120886
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 4.099220235934321,
+                "p90_deg": 7.885392085526352
+              },
+              "double_reflection": {
+                "mean_deg": 4.083590315465078,
+                "p90_deg": 7.668788478429736
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 4.163826279556414,
+                "p90_deg": 8.053330239857306
+              },
+              "double_reflection": {
+                "mean_deg": 4.127125488406063,
+                "p90_deg": 7.720775900007473
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 3.702604256110246,
+                "p90_deg": 7.040493750112414
+              },
+              "double_reflection": {
+                "mean_deg": 3.745298092918544,
+                "p90_deg": 7.015799965766616
+              }
+            }
+          }
+        },
+        "mlp_snr_frequency_sharpened": {
+          "single_reflection": {
+            "mean_deg": 3.9650873642062563,
+            "p90_deg": 7.452843126934511
+          },
+          "double_reflection": {
+            "mean_deg": 3.9859195411489705,
+            "p90_deg": 7.418198011129516
+          },
+          "double_minus_single": {
+            "mean_delta_deg": 0.020832176942714185,
+            "ci95_deg": [
+              -0.11684575543235176,
+              0.16195242146892092
+            ]
+          },
+          "double_minus_handcrafted": {
+            "mean_delta_deg": 1.0803335162757097,
+            "ci95_deg": [
+              1.0250021377380436,
+              1.1375273395582388
+            ]
+          },
+          "per_training_seed": {
+            "11": {
+              "single_reflection": {
+                "mean_deg": 3.9556108836862975,
+                "p90_deg": 7.6678104922874075
+              },
+              "double_reflection": {
+                "mean_deg": 3.9988126157530672,
+                "p90_deg": 7.582852462565572
+              }
+            },
+            "22": {
+              "single_reflection": {
+                "mean_deg": 4.756846737720335,
+                "p90_deg": 9.300334745025179
+              },
+              "double_reflection": {
+                "mean_deg": 4.650131229147443,
+                "p90_deg": 9.089507038061058
+              }
+            },
+            "33": {
+              "single_reflection": {
+                "mean_deg": 3.1828044712121364,
+                "p90_deg": 5.7615529929344085
+              },
+              "double_reflection": {
+                "mean_deg": 3.3088147785464006,
+                "p90_deg": 5.951946141759714
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 6.06128
+}

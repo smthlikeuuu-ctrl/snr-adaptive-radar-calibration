@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Relative-phase errors on the independent four-node multipath test. Low SNR covers $-10,\, -7.5,\, -5$ dB (24,000 snapshots). Moderate-to-high SNR covers $0,\, 5,\, 10,\, 15$ dB (32,000 snapshots). Snapshot error is the mean wrapped absolute phase error across six receiver pairs. Means weight conditions equally. P90 is the pooled 90th percentile of snapshot errors. Learned-method errors are first averaged across three frozen training seeds per snapshot. Paired differences are hybrid minus reference, with 95\% stratified bootstrap intervals conditional on these seeds. The selected constant mixture coincides with fixed handcrafted weighting. The fixed MLP rows are descriptive controls.}
+\label{tab:independent-calibration}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Low SNR} & \multicolumn{2}{c}{Moderate-to-high SNR} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & Mean ($^\circ$) & P90 ($^\circ$) & Mean ($^\circ$) & P90 ($^\circ$) \\
+\midrule
+Fixed handcrafted & 28.57 & 52.97 & 5.429 & 11.184 \\
+Rule-only adaptive & 27.43 & 50.78 & 5.426 & 11.133 \\
+Fixed MLP & 25.82 & 45.74 & 10.457 & 17.854 \\
+Sharpened fixed MLP & 28.38 & 53.21 & 5.882 & 11.488 \\
+SNR-adaptive hybrid & \textbf{25.41} & \textbf{45.40} & \textbf{5.416} & \textbf{11.130} \\
+\midrule
+Hybrid minus reference & \multicolumn{2}{c}{Mean difference and 95\% CI ($^\circ$)} & \multicolumn{2}{c}{Mean difference and 95\% CI ($^\circ$)} \\
+vs. Fixed handcrafted & \multicolumn{2}{c}{$-3.16\;[-3.32,\, -3.01]$} & \multicolumn{2}{c}{$-0.013\;[-0.023,\, -0.002]$} \\
+vs. Rule-only adaptive & \multicolumn{2}{c}{$-2.02\;[-2.13,\, -1.91]$} & \multicolumn{2}{c}{$-0.010\;[-0.018,\, -0.003]$} \\
+\bottomrule
+\end{tabular*}
+\end{table*}

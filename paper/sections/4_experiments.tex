@@ -1,0 +1,45 @@
+\section{Experimental Protocol and Main Results}
+\label{sec:experiments}
+
+\subsection{Simulation and model selection}
+\label{sec:experimental-protocol}
+
+\paragraph{Simulation.}
+We generate snapshots with the four-receiver model in Eq.~\eqref{eq:calibration-observation}. Receiver phases and reflection phases are uniform on \([-\pi,\pi)\). Affected links are chosen uniformly without replacement. Each reflected path has a normalized delay drawn uniformly from \([0.2,0.6]\). Reflection amplitudes are uniform on \([0.5,1.5]\) in the single-reflection setting and on \([0.35,1.0]\) per path in the double-reflection setting. The nominal calibration SNR is defined using the unit-amplitude direct path. To vary noise levels across links, we add an independent uniform offset in \([-3,3]\) dB to each link's nominal SNR before computing its noise power.
+
+\paragraph{Training and validation.}
+The three MLPs use the same 20,000 training snapshots and seeds 11, 22, and 33 for initialization and minibatch order. The nominal calibration SNR is drawn uniformly from \([-5,15]\) dB. Training covers zero, one, or two affected links, with one reflection per affected link. An earlier, separate set of 4,000 snapshots selects the MLP checkpoints and handcrafted rule. We then hold those branches fixed and use 14,000 new validation snapshots to select the gates and constant mixture. This gate-validation set includes lower SNRs and double reflections, with 500 snapshots per condition. It uses simulation seed 106.
+
+\paragraph{Comparators and freezing.}
+The primary references are fixed handcrafted weighting and rule-only adaptation. For both adaptive methods, we search the same gate centers \(\{-8,-5,-2,1,4\}\) dB and widths \(\{0.5,1,2\}\) dB. The rule-only search considers six low-SNR branches. The candidates use uniform weights, bounded-SNR weights, CEMP-derived weights, or handcrafted weights with a frequency-dispersion penalty of 2, 4, or 8. Both searches include fixed handcrafted weighting as a fallback. The fixed MLP and its sharpened version are descriptive controls. The latter raises max-normalized learned weights to the 32nd power and floors them at 0.02. A constant mixture uses the same learned and handcrafted branches with a validation-selected learned fraction in \(\{0,0.25,0.5,0.75,1\}\).
+
+Within each search, we minimize the low-SNR mean validation error among settings whose moderate-to-high SNR error is at most \(\phasedeg{0.25}\) higher than the fixed handcrafted reference. The chosen rule-only gate uses uniform weights at low SNR. The chosen constant mixture has a learned fraction of zero, so it coincides with fixed handcrafted weighting. We lock the selected settings before evaluation.
+
+\subsection{Independent test and decision rules}
+\label{sec:independent-test}
+
+The multipath test uses simulation seed 107 and 2,000 snapshots per condition. At each nominal SNR, we cross one or two affected links with one or two reflected paths per affected link. The low-SNR group covers \(-10\), \(-7.5\), and \(-5\) dB, yielding 24,000 snapshots. The moderate-to-high group covers \(0\), \(5\), \(10\), and \(15\) dB, yielding 32,000 snapshots. We also evaluate a separate control with a direct path and additive noise and zero affected links. This control contains 1,000 snapshots at each of the seven SNR levels.
+
+The primary metric is the mean wrapped absolute relative-phase error across the six node pairs. For a snapshot, the error in degrees is
+\begin{equation}
+    e=\frac{180}{6\pi}\sum_{i<j}
+    \left|\operatorname{wrap}\bigl(
+      (\widehat\theta_i-\widehat\theta_j)-\Delta_{ij}
+    \bigr)\right|.
+    \label{eq:snapshot-error}
+\end{equation}
+For each learned method, we evaluate the three frozen checkpoints independently and average their errors within each snapshot. Group means then weight conditions equally. As a secondary measure, we report the pooled 90th percentile of the snapshot errors. All methods process the same snapshots, so contrasts are paired at the snapshot level.
+
+We form two-sided 95\% percentile confidence intervals from 5,000 paired bootstrap replicates, resampling snapshots separately within each condition. These intervals condition on the selected gates and the three training seeds. For each primary reference, define the contrast as hybrid error minus reference error. Before independent testing, we chose \phasedeg{0.25} as a simulation decision threshold to screen out small low-SNR gains and bound moderate-to-high SNR degradation. The prespecified low-SNR superiority rule requires an upper confidence limit below \(\phasedeg{-0.25}\). Moderate-to-high SNR noninferiority requires an upper limit at or below \(\phasedeg{+0.25}\). The pointwise intervals in Fig.~\ref{fig:adaptive-calibration} complement these group-level tests.
+
+\subsection{Main results}
+\label{sec:main-results}
+
+\paragraph{Low-SNR superiority.}
+The hybrid achieves a mean error of \phasedeg{25.41} in the low-SNR multipath group, compared with \phasedeg{28.57} for fixed handcrafted weighting and \phasedeg{27.43} for rule-only adaptation (Table~\ref{tab:independent-calibration}). The paired differences are \phasedeg{-3.16} with a 95\% confidence interval of \([\phasedeg{-3.32},\phasedeg{-3.01}]\) and \phasedeg{-2.02} with an interval of \([\phasedeg{-2.13},\phasedeg{-1.91}]\), respectively. Both pass the prespecified superiority criterion. Figure~\ref{fig:adaptive-calibration}(b) shows lower mean error against each reference at the three low-SNR levels. The largest mean reduction occurs at \(-10\) dB.
+
+\paragraph{Moderate-to-high SNR noninferiority.}
+The hybrid's group mean error is \phasedeg{5.416}. Its paired differences are \phasedeg{-0.013} with a 95\% interval of \([\phasedeg{-0.023},\phasedeg{-0.002}]\) against fixed handcrafted weighting and \phasedeg{-0.010} with an interval of \([\phasedeg{-0.018},\phasedeg{-0.003}]\) against rule-only adaptation. Both upper limits satisfy the \(\phasedeg{+0.25}\) noninferiority margin. The hybrid had lower mean error than both references at \(0\) dB and slightly higher mean error at \(5\), \(10\), and \(15\) dB.
+
+\paragraph{Descriptive controls.}
+The fixed MLP records \phasedeg{25.82} at low SNR and \phasedeg{10.46} at moderate-to-high SNR. The fixed handcrafted rule records \phasedeg{28.57} and \phasedeg{5.43} in the same groups. The hybrid combines the lower low-SNR error of the learned branch with moderate-to-high SNR performance close to the handcrafted branch. In the separate no-multipath control, low-SNR mean errors are \phasedeg{21.80} for the hybrid, \phasedeg{25.43} for fixed handcrafted weighting, and \phasedeg{23.35} for rule-only adaptation. These control results are separate from the prespecified multipath comparisons.

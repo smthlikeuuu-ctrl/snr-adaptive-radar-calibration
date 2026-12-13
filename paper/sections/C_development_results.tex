@@ -1,0 +1,25 @@
+\onecolumn
+\section{Development-Stage Results}
+\label{app:development}
+
+\subsection{Static weighting and feature ablations}
+\label{app:development-static}
+
+The static-weight comparison and feature ablation use the same 30,000 development evaluation snapshots. Each of the five nominal calibration SNRs \(\{-5,0,5,10,15\}\) dB is crossed with zero, one, or two affected links. Each affected link has one reflected path. The Multipath and No multipath rows pool 20,000 and 10,000 snapshots, respectively. Links denotes the affected-link count. For learned methods, means and P90 are computed after averaging errors across seeds within each snapshot, except in the per-seed tables.
+
+Tables~\ref{tab:development-static} and \ref{tab:development-static-contrasts} give the static comparisons. Tables~\ref{tab:ablation-original-scores}--\ref{tab:ablation-sharpened-vs-handcrafted} give scores and paired contrasts for the feature ablations. Original and sharpened weights are reported separately. Contrasts subtract the reference from the evaluated model, so negative values favor the evaluated model. The full-feature contrasts against the handcrafted rule appear in Table~\ref{tab:development-static-contrasts}. The full-feature self-contrast is identically zero. The paired bootstrap uses 5,000 replicates and root seed 311, with one child per condition in simulation order.
+
+Tables~\ref{tab:ablation-original-seeds-1}--\ref{tab:ablation-sharpened-seeds-2} give the per-seed errors. The full-feature columns also report the original and sharpened fixed MLPs from the static comparison.
+
+\input{figures/appendix_c_static_tables}
+
+\newpage
+\subsection{Paired single- and double-reflection study}
+\label{app:reflection-stress}
+
+We compare the frozen static calibrators at nominal SNRs \(\{-5,0,5,10,15\}\) dB with two affected links per snapshot and 2,000 snapshot pairs per SNR. The paired snapshots share receiver phases, affected links, and additive noise. Simulation root 104 spawns one stream per SNR in ascending order. The single-reflection condition draws amplitude uniformly from \([0.5,1.5]\). The double-reflection condition draws each amplitude independently and uniformly from \([0.35,1.0]\). The double-minus-single contrast measures this joint change in reflection count and amplitude distribution.
+
+Tables~\ref{tab:reflection-stress-scores} and \ref{tab:reflection-stress-seeds} report results across SNRs and for each frozen training seed. We average learned-method errors across seeds within each snapshot before computing the summary metrics and contrasts. The exploratory two-feature MLP uses bounded SNR and frequency dispersion with exponent-32 sharpening. In the double-reflection condition, its pooled mean error is \phasedeg{9.16} compared with \phasedeg{8.96} for handcrafted weighting. The paired difference is \phasedeg{0.21} with a 95\% interval of \([\phasedeg{0.13},\phasedeg{0.28}]\). Intervals use 5,000 paired bootstrap replicates stratified by nominal SNR with root seed 311.
+
+\input{figures/appendix_c_reflection_tables}
+\twocolumn

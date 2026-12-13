@@ -1,0 +1,9 @@
+% Figure 1 and Table 1. Compile from the project root or preserve these paths.
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_calibration.pdf}
+    \caption{(a) Four-node phase calibration with an observed-SNR gate and a shared spectral solver. The gate input $q$ is the median estimated link SNR, converted from linear units to decibels. The gate blends normalized learned and handcrafted edge weights. (b) Hybrid-minus-reference phase error on the independent multipath test. Snapshot error is the mean wrapped absolute phase error across six receiver pairs. Each nominal SNR pools one or two reflections per affected link crossed with one or two affected links, with 2,000 shared snapshots per condition. Learned-method errors are averaged over three frozen seeds within each snapshot. Whiskers show pointwise paired 95\% bootstrap intervals. Negative values favor the hybrid. Table~\ref{tab:independent-calibration} gives the prespecified pooled comparisons.}
+    \label{fig:adaptive-calibration}
+\end{figure*}
+
+\input{figures/TABLE_1_calibration}

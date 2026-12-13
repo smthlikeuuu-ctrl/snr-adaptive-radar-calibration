@@ -1,0 +1,19 @@
+\section{Analysis and Limitations}
+\label{sec:analysis}
+
+\subsection{Gate behavior on the independent test}
+
+The learned branch dominates at the lowest nominal SNR and contributes little above \(0\) dB. Across the four multipath conditions at \(-10\) dB, the median learned fraction \(g(q)\) ranges from \(0.94\) to \(0.96\). At \(-5\) dB, the medians range from \(0.45\) to \(0.53\), and at \(0\) dB they fall to \(0.05\)--\(0.06\) (Fig.~\ref{fig:gate-distribution}). The spread within each condition reflects variation in the estimated SNR \(q\) across snapshots. The gate uses \(q\) from Eq.~\eqref{eq:observed-snr} for each snapshot, including the contribution of reflected energy to the link SNR estimates.
+
+The fixed-branch controls illustrate the value of changing the mixture with SNR. The fixed MLP has lower mean error than the handcrafted rule in the low-SNR group and higher mean error in the moderate-to-high group (Table~\ref{tab:independent-calibration}). The validation-selected constant mixture assigns zero weight to the learned branch and reproduces the handcrafted rule. With the adaptive mixture, the learned branch contributes most where its fixed counterpart performs well. The low-SNR gain over rule-only adaptation compares two separately tuned policies. Their selected gate centers differ, so the comparison measures the gain of the full hybrid policy over the tuned rule-only policy.
+
+\subsection{Static weighting and feature ablations}
+
+In the earlier single-reflection study, the handcrafted rule had the lowest mean error among the tested static weights, at \phasedeg{8.38} (Table~\ref{tab:static-ablation}). Sharpening reduced the fixed MLP's mean error from \phasedeg{12.52} to \phasedeg{8.72}. In the feature ablation, we retained the input layer and initialization for each seed and retrained with selected features masked. Removing frequency dispersion increased the sharpened model's mean error from \phasedeg{8.72} to \phasedeg{12.40}. The exploratory MLP using the same two inputs as the handcrafted rule, bounded SNR and frequency dispersion, reached \phasedeg{8.50} after sharpening. That error is \phasedeg{0.12} above the handcrafted reference in this study.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+The independent test uses new snapshots from a four-receiver, fully connected simulation with aligned timing and frequencies. The learned branch was trained with at most one reflected path per affected link. Gate validation included both single and double reflections. In a separate exploratory study of the static calibrators, changing from one to two reflected paths also changed the per-path amplitude range, so the observed error differences describe a joint change in the channel.
+
+The final hybrid's evaluation covers simulated relative-phase error. Its downstream detection performance and behavior on hardware remain unmeasured.
